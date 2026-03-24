@@ -1,0 +1,369 @@
+By Ayus<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Salsa Noor Defina</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-soft: #ffb7c5;
+            --pink-dark: #db2777;
+        }
+        
+        body, html {
+            margin: 0; padding: 0;
+            overflow: hidden;
+            background-color: #fffafa;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .serif-text { font-family: 'Playfair Display', serif; }
+
+        /* Floating Music Button */
+        .music-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 2000;
+            background: white;
+            border: 2px solid var(--pink-soft);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .music-btn:active { transform: scale(0.9); }
+        
+        .pulse-animation {
+            animation: pulse-ring 1.5s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0 rgba(255, 183, 197, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 183, 197, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 183, 197, 0); }
+        }
+
+        /* Sakura Animation */
+        .sakura {
+            position: fixed; top: -10%;
+            background-color: var(--pink-soft);
+            border-radius: 100% 0 100% 0;
+            opacity: 0.7; pointer-events: none; z-index: 100;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .page-container {
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 2rem;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .polaroid {
+            background: white; padding: 10px 10px 35px 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 250px; transform: rotate(-2deg);
+            margin-bottom: 1.5rem;
+        }
+
+        .balloon {
+            position: absolute; width: 60px; height: 80px;
+            background: var(--pink-soft); border-radius: 50%;
+            cursor: pointer; transition: transform 0.2s;
+            z-index: 50; display: flex; align-items: center; justify-content: center;
+        }
+        .balloon::after {
+            content: ''; position: absolute; bottom: -10px;
+            border-left: 5px solid transparent; border-right: 5px solid transparent;
+            border-bottom: 10px solid var(--pink-soft);
+        }
+
+        .cake-container {
+            position: relative; width: 150px; height: 100px;
+            background: #fbcfe8; border-radius: 10px 10px 0 0;
+            margin: 20px auto; border-bottom: 4px solid #db2777;
+        }
+        .candle {
+            position: absolute; top: -40px; left: 50%;
+            transform: translateX(-50%); width: 10px; height: 40px;
+            background: #fff; border-top: 5px solid #ffed4a;
+            cursor: pointer;
+        }
+        .flame {
+            position: absolute; top: -15px; left: 50%;
+            transform: translateX(-50%); width: 12px; height: 18px;
+            background: orange; border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 10px orange; animation: flicker 0.1s infinite alternate;
+        }
+        @keyframes flicker {
+            from { transform: translateX(-50%) scale(1); }
+            to { transform: translateX(-50%) scale(1.1); }
+        }
+
+        .hidden-page { display: none; }
+        .visible-page { display: flex; animation: fadeIn 1s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .btn-next {
+            background: white; border: 1px solid #f9a8d4; color: #db2777;
+            padding: 10px 25px; border-radius: 999px; margin-top: 20px;
+            font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+        }
+
+        #music-hint {
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-5px);}
+            60% {transform: translateY(-3px);}
+        }
+    </style>
+</head>
+<body>
+
+    <div id="sakura-container"></div>
+
+    <!-- Music Control -->
+    <button id="musicBtn" class="music-btn pulse-animation" onclick="toggleMusic()">
+        <span id="musicIcon" class="text-xl">🎵</span>
+    </button>
+
+    <audio id="bgMusic" loop>
+        <source src="524674c3f4dd08191d21c304e5e3ca1d_1774373865699.mp4" type="video/mp4">
+    </audio>
+
+    <!-- SLIDE 1: PEMBUKA -->
+    <div id="page1" class="page-container visible-page">
+        <div id="music-hint" class="absolute top-24 right-4 bg-pink-100 text-pink-600 px-3 py-1 rounded-full text-[10px] font-semibold border border-pink-200">
+            Nyalakan musik di sini! ↗️
+        </div>
+        
+        <div class="polaroid">
+            <img src="IMG-20260321-WA0006.jpg" class="w-full" alt="Foto Salsa">
+            <p class="serif-text text-[10px] mt-2 text-gray-400 italic">Selamat datang di harimu.</p>
+        </div>
+        <h1 class="serif-text text-4xl text-pink-500 mb-2">Salsa Noor Defina.</h1>
+        <p class="text-gray-400 tracking-[0.3em] uppercase text-[10px] mb-8">Dua puluh lima maret</p>
+        
+        <div class="flex flex-col items-center">
+            <p class="text-[9px] text-pink-400 mb-2 italic">Pastikan musik sudah menyala sebelum membuka...</p>
+            <button onclick="nextPage(2)" class="btn-next">Buka Ini</button>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: AWAL CINTA -->
+    <div id="page2" class="page-container hidden-page">
+        <p class="max-w-md italic font-light text-gray-600 leading-relaxed mb-6">
+            Aku tidak pernah berniat jatuh cinta kepada miliaran manusia yang hidup di bawah ancaman kepunahan massal keenam ini. Bagiku, bertahan hidup saja sudah lebih dari cukup.
+        </p>
+        <p class="max-w-md font-semibold text-pink-400 mb-8">Namun entah dari mana, kau menyelinap masuk ke dalam hidupku.</p>
+        <div class="polaroid rotate-3">
+            <img src="1000589666.jpg" class="w-full">
+        </div>
+        <button onclick="nextPage(3)" class="btn-next">Lanjut</button>
+    </div>
+
+    <!-- SLIDE 3: MATAHARI & BULAN -->
+    <div id="page3" class="page-container hidden-page">
+        <p class="max-w-md text-gray-600 mb-6">
+            Matahari yang berjarak 93 juta mil, dan bulan yang menggantung 240 ribu mil dari bumi seakan bersinar hanya untuk satu hal: agar di antara miliaran manusia yang berjalan di dunia ini, aku dapat melihat manismu lebih jelas.
+        </p>
+        <div class="polaroid -rotate-2">
+            <img src="1000592883.jpg" class="w-full">
+        </div>
+        <p class="text-pink-500 text-sm mt-4">bahwa di antara semuanya, ada satu manusia yang mampu membuatku luluh dan akhirnya jatuh.</p>
+        <button onclick="nextPage(4)" class="btn-next">Lanjut</button>
+    </div>
+
+    <!-- SLIDE 4: BENANG MERAH -->
+    <div id="page4" class="page-container hidden-page">
+        <p class="max-w-md text-gray-500 italic text-sm mb-6">
+            Kekasih, tahukah kau? Dalam hidup ini ada yang disebut teori benang merah, dua orang yang ditakdirkan bersama akan terikat oleh benang tak kasat mata. Sejauh apa pun jarak memisahkan, pada akhirnya mereka akan dipertemukan di titik paling manis oleh takdir.
+        </p>
+        <div class="polaroid rotate-1">
+            <img src="1000583273.jpg" class="w-full">
+        </div>
+        <p class="max-w-md mt-6 text-gray-700">
+            Dulu aku sempat tak percaya. Namun setelah melihat jutaan manusia, entah mengapa hanya dirimu yang terasa indah di mataku. Kau tempat pulangku, dan aku ingin beristirahat dalam cahayamu.
+        </p>
+        <button onclick="nextPage(5)" class="btn-next">Lanjut</button>
+    </div>
+
+    <!-- SLIDE 5: KACA & TAKDIR -->
+    <div id="page5" class="page-container hidden-page">
+        <div id="balloon-area" class="absolute inset-0 overflow-hidden"></div>
+        <p class="max-w-lg text-[13px] text-gray-600 leading-relaxed z-10 px-4">
+            nanti, ketika kau melewati kaca, tataplah dirimu di dalamnya. lihatlah bahwa kau ada karena sebuah rencana... semua itu terjadi karena kau memang berharga. dan kini, rencana panjang itu bermuara pada satu fakta: bahwa kau telah dititipkan untuk kucintai hingga akhir masa.
+        </p>
+        <p class="text-pink-400 font-bold mt-4 z-10">Pecahkan balon untuk lanjut!</p>
+        <div id="balloon-counter" class="text-[10px] text-gray-400 mt-2 z-10">Pecahkan 3 balon</div>
+    </div>
+
+    <!-- SLIDE 6: KUE ULTAH -->
+    <div id="page6" class="page-container hidden-page">
+        <h2 class="serif-text text-2xl text-pink-500 mb-4">Happy Birthday 18!</h2>
+        <div class="cake-container">
+            <div class="candle" id="mainCandle" onclick="blowCandle()">
+                <div class="flame" id="flame"></div>
+            </div>
+            <div class="absolute inset-0 flex items-center justify-center text-white font-bold text-3xl">18</div>
+        </div>
+        <p class="text-gray-400 text-xs mt-10" id="blowText">Tiup (Klik) lilinnya untuk lanjut...</p>
+        <div class="polaroid scale-75 mt-4">
+            <img src="1000583279.jpg" class="w-full">
+        </div>
+    </div>
+
+    <!-- SLIDE 7: PESONA MERAH -->
+    <div id="page7" class="page-container hidden-page">
+        <p class="max-w-md text-gray-600 text-sm mb-6">
+            aku akhirnya memberanikan diri, sebab aku telah takluk pada pesona merah di pipimu, seolah di dalam susunan kromosomku diam-diam telah memilihmu.
+        </p>
+        <div class="polaroid rotate-2">
+            <img src="1000578540.jpg" class="w-full">
+        </div>
+        <p class="mt-4 italic text-pink-500">jadi, mau kugoda hingga akhir waktu?</p>
+        <button onclick="nextPage(8)" class="btn-next">Mau</button>
+    </div>
+
+    <!-- SLIDE 8: PENERIMAAN -->
+    <div id="page8" class="page-container hidden-page">
+        <p class="max-w-md text-gray-600 mb-8 italic">
+            menerima takdir bahwa kita hidup untuk menjalani ini semua, menerima bahwa kita sudah digariskan untuk ini, tidak ada kata sekuat penerimaan.
+        </p>
+        <div class="grid grid-cols-2 gap-2 max-w-xs">
+            <div class="polaroid scale-75"><img src="1000575989.jpg"></div>
+            <div class="polaroid scale-75 rotate-3"><img src="1000573818.jpg"></div>
+        </div>
+        <button onclick="nextPage(9)" class="btn-next">Next</button>
+    </div>
+
+    <!-- SLIDE 9: AKHIR -->
+    <div id="page9" class="page-container hidden-page">
+        <div class="polaroid mb-6">
+            <img src="1000566124.jpg" class="w-full">
+        </div>
+        <p class="max-w-md text-sm leading-relaxed text-gray-700">
+            di kehidupan selanjutnya, aku akan tetap memilih untuk jatuh cinta padamu... sebab bagiku, alasan paling logis untuk terlahir di bumi ini hanyalah satu: menyaksikan keindahan manusia pada puncak evolusinya, dan itu ada pada hujung bibirmu.
+        </p>
+        <div class="mt-8 text-pink-500 animate-bounce">❤</div>
+        <p class="serif-text text-xs text-gray-400 mt-2">Selamanya, Mamas Ayus.</p>
+    </div>
+
+    <script>
+        let currentPage = 1;
+        let balloonsPopped = 0;
+        const music = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        const musicIcon = document.getElementById('musicIcon');
+        const musicHint = document.getElementById('music-hint');
+
+        // Music Controls
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                musicIcon.innerText = "⏸️";
+                musicBtn.classList.remove('pulse-animation');
+                if(musicHint) musicHint.style.display = 'none';
+            } else {
+                music.pause();
+                musicIcon.innerText = "🎵";
+                musicBtn.classList.add('pulse-animation');
+            }
+        }
+
+        // Sakura Effects
+        function createSakura() {
+            const container = document.getElementById('sakura-container');
+            const s = document.createElement('div');
+            s.className = 'sakura';
+            const size = Math.random() * 10 + 10 + 'px';
+            s.style.width = size; s.style.height = size;
+            s.style.left = Math.random() * 100 + 'vw';
+            s.style.animationDuration = Math.random() * 3 + 4 + 's';
+            container.appendChild(s);
+            setTimeout(() => s.remove(), 7000);
+        }
+        setInterval(createSakura, 500);
+
+        function nextPage(num) {
+            document.getElementById(`page${currentPage}`).classList.remove('visible-page');
+            document.getElementById(`page${currentPage}`).classList.add('hidden-page');
+            
+            currentPage = num;
+            
+            const next = document.getElementById(`page${num}`);
+            next.classList.remove('hidden-page');
+            next.classList.add('visible-page');
+
+            if (num === 5) spawnBalloons();
+        }
+
+        // Balloon Logic
+        function spawnBalloons() {
+            const area = document.getElementById('balloon-area');
+            if (area.children.length > 0) return; // Prevent double spawn
+            
+            for (let i = 0; i < 6; i++) {
+                const b = document.createElement('div');
+                b.className = 'balloon';
+                b.style.left = (15 + (i * 15)) + '%';
+                b.style.bottom = '-100px';
+                b.style.backgroundColor = `hsl(${Math.random() * 30 + 330}, 70%, 80%)`;
+                b.style.animation = `floatUp ${4 + Math.random()*2}s linear infinite`;
+                b.style.animationDelay = `${Math.random() * 2}s`;
+                b.onclick = function() {
+                    this.style.display = 'none';
+                    balloonsPopped++;
+                    const counter = document.getElementById('balloon-counter');
+                    if(counter) counter.innerText = `Sisa ${Math.max(0, 3 - balloonsPopped)} balon lagi`;
+                    if (balloonsPopped >= 3) {
+                        setTimeout(() => nextPage(6), 500);
+                    }
+                };
+                area.appendChild(b);
+            }
+        }
+
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes floatUp {
+                from { bottom: -100px; transform: translateX(0); }
+                to { bottom: 110vh; transform: translateX(20px); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Candle Logic
+        function blowCandle() {
+            document.getElementById('flame').style.display = 'none';
+            document.getElementById('blowText').innerText = "Lilin sudah padam... ❤️";
+            setTimeout(() => nextPage(7), 1500);
+        }
+    </script>
+</body>
+</html>
+
